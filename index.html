@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<head>
+    <title>Rätsel</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Fredoka:wght@500&display=swap" rel="stylesheet">
+<style>
+body{
+    margin: 0;
+    background: #408ca3;
+    color: white;
+    font-family: 'Nunito';
+    text-align: center;
+}
+h1{
+    font-family: 'Fredoka';
+    text-align: center;
+    background: #3d8499;
+}
+header{
+    font-weight:bold;
+}
+input[type="text"]{
+            background-color: #263238;
+            color: white;
+            border: 2px solid #3e525c;
+            padding: 4px;
+            font-family: 'Fredoka'
+        }
+#frage1, #frage2, #frage3, #frage4, #ausrechnenButton{
+    color: white;
+    background: #285563;
+    border: none;
+    padding: 6px;
+    font-family: 'Fredoka'
+}
+#frage1:active, #frage2:active, #frage3:active, #frage4:active, #ausrechnenButton:active{
+    background: #29505f;
+}
+#frage1Heading, #frage2Heading, #frage3Heading, #frage4Heading{
+    background: #3d8499;
+}
+#frage1Frage, #frage2Frage, #frage3Frage, #frage4Frage{
+    margin: 20px;
+}
+#FragenBereich2, #FragenBereich3, #FragenBereich4, #Bereich5, #a, #b, #c, #d, #e, #f, #g, #Nachricht{
+    display: none;
+}
+#a{
+    position: relative;
+    top: 20px;
+    left: 50px;
+}
+#b{
+    position: relative;
+    top: 60px;
+    left: 300px;
+}
+#c{
+    position: relative;
+    top: 300px;
+    left: 100px;
+}
+#d{
+    position: relative;
+    top: 200px;
+    left: 30px;
+}
+#e{
+    position: relative;
+    top: 220px;
+    left: 300px;
+}
+#f{
+    position: relative;
+    top: 100px;
+    left: 200px;
+}
+#g{
+    position: relative;
+    top: 260px;
+    left: 100px;
+}
+#frage2Frage{
+    font-size: 13px;
+}
+#Nachricht{
+    font-size: 20px;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Simon's Quiz</h1>
+<h3>Wie gut kennst du mich?</h3>
+<p>Am Ende wird durch die Anzahl der Fehler berechnet, wie gut du mich kennst...</p>
+<div id="fehlerAnzahl">Fehler: 0</div>
+</header>
+<br><br>
+<div id="FragenBereich1">
+    <div id="frage1Heading">-- FRAGE 1/4 --</div>
+    <div id="frage1Frage">Was ist meine Lieblings Automarke?</div>
+    <input type="text" let id = "eingabe1">
+    <button id="frage1" onclick="Bestätigen1()">Bestätigen</button>
+</div>
+<div id="FragenBereich2">
+    <div id="frage2Heading">-- FRAGE 2/4 --</div>
+    <div id="frage2Frage">Was ist mein Lieblinsvers? (Eingabe: <i>Buch Kapitel</i>, <i>Vers</i>)</div>
+    <input type="text" let id = "eingabe2">
+    <button id="frage2" onclick="Bestätigen2()">Bestätigen</button>
+</div>
+<div id="FragenBereich3">
+    <div id="frage3Heading">-- FRAGE 3/4 --</div>
+    <div id="frage3Frage">Wo bin ich geboren?</div>
+    <input type="text" let id = "eingabe3">
+    <button id="frage3" onclick="Bestätigen3()">Bestätigen</button>
+</div>
+<div id="FragenBereich4">
+    <div id="frage4Heading">-- FRAGE 4/4 --</div>
+    <div id="frage4Frage">Wie viel PS hat mein Auto? (sehr leicht)</div>
+    <input type="text" let id = "eingabe4">
+    <button id="frage4" onclick="Bestätigen4()">Bestätigen</button>
+</div>
+<div id="Bereich5">
+    <div id="ergebnis">Du kennst mich ___.</div>
+</div>
+<button id="a" onclick="a()">Klick mich</button>
+<button id="b" onclick="b()">Hier</button>
+<button id="c" onclick="c()">Nein hier</button>
+<button id="d" onclick="d()">Hier</button>
+<button id="e" onclick="e()">Jetzt aber</button>
+<button id="f" onclick="f()">Spaß</button>
+<button id="g" onclick="g()">Jetzt wirklich</button>
+<div id="Nachricht">Ich hab dich lieb ♡</div>
+<script>
+let fehler = 0;
+
+function Bestätigen1(){
+    let antwort = document.getElementById("eingabe1").value;
+    let richtigeAntwort = "Mercedes";
+    if(antwort.toLowerCase() === richtigeAntwort.toLowerCase()){
+        neueFrage1();
+    } else{
+        fehler++;
+    }
+}
+function Bestätigen2(){
+    let antwort = document.getElementById("eingabe2").value;
+    let richtigeAntwort = "Jakobus 1,12";
+    if(antwort.toLowerCase() === richtigeAntwort.toLowerCase()){
+        neueFrage2();
+    } else{
+        fehler++;
+    }
+}
+function Bestätigen3(){
+    let antwort = document.getElementById("eingabe3").value;
+    let richtigeAntwort = "Paderborn";
+    if(antwort.toLowerCase() === richtigeAntwort.toLowerCase()){
+        neueFrage3();
+    } else{
+        fehler++;
+    }
+}
+function Bestätigen4(){
+    let antwort = document.getElementById("eingabe4").value;
+    let richtigeAntwort = "170";
+    if(antwort.toLowerCase() === richtigeAntwort.toLowerCase()){
+        neueFrage4();
+    } else{
+        fehler++;
+    }
+}
+function Ausrechnen(){
+    let ergebnis;
+    if(fehler >= 0 && fehler <= 10){
+        ergebnis = "sehr gut";
+    }
+    else if(fehler <= 20){
+        ergebnis = "gut";
+    }
+    else if(fehler <= 30){
+        ergebnis = "bisschen";
+    }
+    else if(fehler <= 40){
+        ergebnis = "nicht wirklich";
+    }
+    else{
+        ergebnis = "überhaupt nicht";
+    }
+    return ergebnis;
+}
+function neueFrage1(){
+    document.getElementById("FragenBereich1").style.display = "none";
+    document.getElementById("FragenBereich2").style.display = "block";
+}
+function neueFrage2(){
+    document.getElementById("FragenBereich2").style.display = "none";
+    document.getElementById("FragenBereich3").style.display = "block";
+}
+function neueFrage3(){
+    document.getElementById("FragenBereich3").style.display = "none";
+    document.getElementById("FragenBereich4").style.display = "block";
+}
+function neueFrage4(){
+    document.getElementById("FragenBereich4").style.display = "none";
+    document.getElementById("Bereich5").style.display = "block";
+    document.getElementById("a").style.display = "block";
+}
+function a(){
+    document.getElementById("a").style.display = "none";
+    document.getElementById("b").style.display = "block";
+}
+function b(){
+    document.getElementById("b").style.display = "none";
+    document.getElementById("c").style.display = "block";
+}
+function c(){
+    document.getElementById("c").style.display = "none";
+    document.getElementById("d").style.display = "block";
+}
+function d(){
+    document.getElementById("d").style.display = "none";
+    document.getElementById("e").style.display = "block";
+}
+function e(){
+    document.getElementById("e").style.display = "none";
+    document.getElementById("f").style.display = "block";
+}
+function f(){
+    document.getElementById("f").style.display = "none";
+    document.getElementById("g").style.display = "block";
+}
+function g(){
+    document.getElementById("g").style.display = "none";
+    document.getElementById("Nachricht").style.display = "block";
+}
+function Update(){
+    document.getElementById("fehlerAnzahl").innerText = "Fehler: "+fehler;
+    document.getElementById("ergebnis").innerText = "Du kennst mich "+Ausrechnen();
+}
+setInterval(Update, 100);
+</script>
+</body>
+</html>
+<!-- 
+AM Ende:
+Buttons über all am Bildschirm verteilt, erscheinen nach einandner ("Hier") ("Nein hier")
+Berechner - Fehler Zähler -->
